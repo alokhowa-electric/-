@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأخوة للتمديدات الكهربائية</title>
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="icon" type="image/jpg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --dark-bg: #050505;
+            --electric-gold: #f1c40f;
+            --white: #ffffff;
+            --whatsapp-green: #25d366;
+            --call-blue: #3498db;
+            --emergency-red: #e74c3c;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 100px;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('logo.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 3px solid var(--electric-gold);
+        }
+
+        .app-logo {
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 2px solid var(--electric-gold); margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+        header h1 { color: var(--electric-gold); font-size: 1.8rem; margin: 0; }
+
+        .emergency-banner {
+            background: var(--emergency-red);
+            margin: 15px; padding: 15px; border-radius: 12px;
+            text-align: center; display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .section-title { padding-right: 15px; border-right: 4px solid var(--electric-gold); margin: 30px 20px 15px; font-size: 1.4rem; color: var(--electric-gold); }
+
+        .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 20px; }
+        .work-item img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; border: 1px solid #333; }
+        .wide { grid-column: span 2; }
+
+        .booking-form { background: #121212; margin: 20px; padding: 20px; border-radius: 15px; border: 1px solid #333; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--electric-gold); }
+        .input-group input, .input-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1a1a1a; color: white; box-sizing: border-box; }
+
+        .order-btn { background: var(--electric-gold); color: black; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; display: flex; height: 70px; z-index: 2000; }
+        .bottom-nav a { flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; font-size: 1.2rem; gap: 8px; }
+        .nav-wa { background-color: var(--whatsapp-green); }
+        .nav-ph { background-color: var(--call-blue); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.jpg" class="app-logo" alt="Logo">
+        <h1>الأخوة للتمديدات الكهربائية</h1>
+    </header>
+
+    <div class="emergency-banner">
+        <h2><i class="fas fa-bolt"></i> طوارئ 24 ساعة</h2>
+        <a href="tel:0991950792" style="background: white; color: var(--emergency-red); padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: bold;">اتصل الآن</a>
+    </div>
+
+    <h2 class="section-title">من أعمالنا</h2>
+    <div class="work-grid">
+        <div class="work-item wide"><img src="1000034730.jpg" alt="عمل 1"></div>
+        <div class="work-item"><img src="1000034733.jpg" alt="عمل 2"></div>
+        <div class="work-item"><img src="1000034729.jpg" alt="عمل 3"></div>
+    </div>
+
+    <div class="booking-form">
+        <div class="input-group">
+            <label>الاسم الكريم:</label>
+            <input type="text" id="userName" placeholder="اكتب اسمك">
+        </div>
+        <div class="input-group">
+            <label>وصف الطلب:</label>
+            <textarea id="jobDesc" rows="3" placeholder="ماذا نحتاج للعمل؟"></textarea>
+        </div>
+        <button class="order-btn" onclick="sendWhatsApp()">إرسال الطلب للواتساب</button>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="https://wa.me/963991950792" class="nav-wa"><i class="fab fa-whatsapp"></i> واتساب</a>
+        <a href="tel:0991950792" class="nav-ph"><i class="fas fa-phone-alt"></i> إتصال</a>
+    </div>
+
+    <script>
+        function sendWhatsApp() {
+            const name = document.getElementById('userName').value;
+            const desc = document.getElementById('jobDesc').value;
+            if(!name || !desc) { alert("أكمل البيانات"); return; }
+            window.open(`https://wa.me/963991950792?text=طلب من: ${name}%0Aالعمل: ${desc}`, '_blank');
+        }
+    </script>
+</body>
+</html>
